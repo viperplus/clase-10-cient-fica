@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CLASE N°10: EL AIRE, UN RECURSO INVISIBLE PARA LA PRODUCCIÓN DE ALIMENTOS</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            font-size: 16px;
+            line-height: 1.8;
+            color: #000000;
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #FFFFFF;
+            text-transform: uppercase;
+        }
+        .CONTENEDOR-TITULO {
+            background: #F1F8E9;
+            color: #1A365D;
+            padding: 25px;
+            border: 2px solid #A5D6A7;
+            border-radius: 12px;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .CONTENEDOR-TITULO h1 { font-size: 1.6em; margin-bottom: 8px; color: #1B5E20; }
+        .CONTENEDOR-TITULO h2 { font-size: 1.1em; background-color: #2E7D32; color: #FFFFFF; display: inline-block; padding: 6px 20px; border-radius: 20px; }
+        .TARJETA { background: #FFFFFF; padding: 30px; border: 3px solid #000000; border-radius: 15px; margin-bottom: 30px; position: relative; }
+        .TARJETA h2, .TARJETA-ENERGIA h2, .TARJETA-VERDE h2, .TARJETA-AZUL h2, .TARJETA-AMARILLA h2, .TARJETA-NARANJA h2 { padding-right: 70px; }
+        .BTN-AUDIO { position: absolute; top: 20px; right: 20px; background-color: #2E7D32; color: white; border: 2px solid #000000; border-radius: 50%; width: 40px; height: 40px; font-size: 20px; cursor: pointer; display: flex; align-items: center; justify-content: center; }
+        .BTN-AUDIO:hover { background-color: #1B5E20; transform: scale(1.1); }
+        .BTN-AUDIO.ACTIVE { background-color: #E53935; animation: pulse 1s infinite; }
+        .BTN-AUDIO-ACTIVIDAD { position: absolute; top: 20px; right: 20px; }
+        @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.1); } }
+        h1, h2, h3, h4 { color: #000000; margin-top: 0; }
+        h1 { font-size: 1.8em; }
+        h2 { font-size: 1.4em; }
+        h3 { font-size: 1.15em; }
+        h4 { font-size: 1em; }
+        .DESTACADO { background-color: #FFFFE0; border: 2px solid #000000; padding: 20px; margin: 20px 0; font-weight: BOLD; }
+        .CONCEPTO { background-color: #FFF3E0; border-left: 8px solid #FF9800; padding: 15px; margin: 15px 0; border-radius: 8px; }
+        .CONCEPTO h3 { margin-top: 0; text-decoration: none; }
+        .EJEMPLO { background-color: #E8F5E9; border: 2px solid #4CAF50; padding: 10px 15px; border-radius: 8px; margin: 10px 0; font-style: ITALIC; }
+        .BTN-DESCARGA { position: fixed; top: 20px; right: 20px; background-color: #38A169; color: white; padding: 12px 25px; border: 3px solid #1A365D; border-radius: 30px; font-weight: bold; cursor: pointer; box-shadow: 0 4px 10px rgba(0,0,0,0.2); z-index: 1000; font-size: 14px; }
+        .BTN-DESCARGA:hover { background-color: #2F855A; transform: scale(1.05); }
+        .ACTIVIDAD { background-color: #E8F5E9; border: 2px solid #4CAF50; border-radius: 15px; padding: 20px; margin: 25px 0; position: relative; }
+        .ACTIVIDAD h3 { color: #2E7D32; margin-top: 0; padding-right: 70px; }
+        .ACTIVIDAD-1 { background-color: #E8F5E9; border: 4px solid #2E7D32; }
+        .ACTIVIDAD-1 h3 { color: #1B5E20; }
+        .ACTIVIDAD-2 { background-color: #F5F9FF; border: 2px solid #BBDEFB; border-radius: 12px; padding: 20px; }
+        .ACTIVIDAD-2 h3 { color: #1565C0; }        .ACTIVIDAD-2 .SITUACION { background: transparent; border: none; padding: 0; margin: 14px 0; border-radius: 8px; overflow: hidden; }
+        .ACTIVIDAD-2 .SITUACION h3 { background: #E3F2FD; border-left: 4px solid #1976D2; padding: 10px 15px; margin: 0 0 8px 0; border-radius: 0 6px 6px 0; font-size: 0.95em; }
+        .ACTIVIDAD-2 .COMPLETAR-ITEM { padding: 8px 0 10px 10px; margin: 10px 0; border-left: 2px solid #BBDEFB; }
+        .ACTIVIDAD-2 .COMPLETAR-ITEM strong { color: #222; font-size: 0.95em; }
+        .ACTIVIDAD-2 .COMPLETAR-ITEM .OPCION-GRUPO { margin-left: 15px; margin-top: 8px; display: flex !important; flex-direction: column !important; gap: 10px; flex: 1 1 100%; }
+        .ACTIVIDAD-2 .OPCION { border: 1px solid #E0E0E0; padding: 8px 12px; font-size: 13px; min-width: 100px; border-radius: 6px; background: #FAFAFA; text-align: justify; }
+        .ACTIVIDAD-2 .OPCION.SELECCIONADA { background: #BBDEFB; border-color: #1976D2; color: #0D47A1; }
+        .ACTIVIDAD-2 .OPCION.SELECCIONADA::before { content: "● "; color: #1976D2; }
+        .IDEACLAVE { background: #FFFDE7; border: 2px solid #FBC02D; border-radius: 10px; padding: 20px; text-align: left; margin-top: 30px; font-size: 0.95em; position: relative; }
+        .IDEACLAVE h3 { color: #B26A00; margin-bottom: 10px; }
+        .BOTON { display: inline-block; color: WHITE; padding: 15px 30px; text-decoration: none; border: 3px solid #000000; border-radius: 10px; font-weight: BOLD; margin: 10px; text-align: center; cursor: pointer; }
+        .NARANJA { background-color: #FF8F00; }
+        .VERDE { background-color: #2E7D32; }
+        .BOTON:hover { transform: scale(1.05); }
+        .RESULTADO { text-align: center; padding: 15px; margin-top: 15px; font-weight: bold; font-size: 1.2em; }
+        .RESULTADO.OK { color: #38A169; }
+        .RESULTADO.MAL { color: #E53E3E; }
+        @keyframes celebrate { 0% { transform: scale(1); } 25% { transform: scale(1.1); } 50% { transform: scale(1.1); } 75% { transform: scale(1.1); } 100% { transform: scale(1); } }
+        @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+        .ANIMATE-CELEBRATE { animation: celebrate 0.5s; }
+        .ANIMATE-SHAKE { animation: shake 0.5s; }
+        ul, ol { margin-left: 20px; }
+        li { margin-bottom: 8px; }
+        .TARJETA-VERDE { background: #E8F5E9; border: 3px solid #2E7D32; border-radius: 15px; padding: 20px; margin: 15px 0; position: relative; }
+        .TARJETA-AZUL { background: #F5F9FF; border: 3px solid #1976D2; border-radius: 15px; padding: 20px; margin: 15px 0; position: relative; }
+        .TARJETA-AMARILLA { background: #FFF8E1; border: 3px solid #FF8F00; border-radius: 15px; padding: 20px; margin: 15px 0; position: relative; }
+        .TARJETA-NARANJA { background: #FFF3E0; border: 3px solid #F57C00; border-radius: 15px; padding: 20px; margin: 15px 0; position: relative; }
+        .SECCION-DIVISOR { border: none; height: 3px; background: linear-gradient(to right, transparent, #2E7D32, transparent); margin: 30px 0; }
+        textarea { width: 100%; height: 80px; padding: 10px; border: 2px solid #2E7D32; border-radius: 5px; margin: 5px 0; }
+        input[type="text"] { width: 100%; max-width: 250px; padding: 8px; border: 2px solid #2E7D32; border-radius: 5px; text-transform: uppercase; }
+        .CHECK-ITEM { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .CHECK-ITEM input { width: 20px; height: 20px; cursor: pointer; }
+        .COMPLETAR-ITEM { background: white; padding: 15px; margin: 10px 0; border-radius: 8px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+        .COMPLETAR-ITEM select { padding: 8px 15px; font-size: 16px; border: 2px solid #2E7D32; border-radius: 5px; background-color: #FFF8E1; }
+        .OPCION-GRUPO { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+        .OPCION { flex: 1 1 auto; min-width: 150px; background: #FFF8E1; border: 3px solid #2E7D32; border-radius: 10px; padding: 15px 20px; cursor: pointer; text-align: center; font-size: 16px; font-weight: bold; user-select: none; transition: transform 0.15s, background-color 0.15s, color 0.15s; }
+        .OPCION input { position: absolute; opacity: 0; width: 0; height: 0; }
+        .OPCION:hover { transform: scale(1.03); background-color: #E8F5E9; }
+        .OPCION:focus-within { outline: 3px solid #FBC02D; outline-offset: 2px; }
+        .OPCION.SELECCIONADA { background-color: #2E7D32; color: #FFFFFF; border-color: #1B5E20; }
+        .OPCION.MARCADA-MAL { background-color: #E53E3E; color: #FFFFFF; border-color: #9B2C2C; }
+        .OPCION.MARCADA-BIEN { background-color: #38A169; color: #FFFFFF; border-color: #2F855A; }
+        select, option, input, textarea { text-transform: uppercase; }
+        ::placeholder { text-transform: uppercase; }
+        table { width: 100%; border-collapse: collapse; margin: 15px 0; background: white; }
+        th, td { border: 1px solid #A5D6A7; padding: 8px 10px; text-align: left; }
+        th { background-color: #2E7D32; color: white; }
+        .GALERIA { display: grid; grid-template-columns: repeat(6, 1fr); gap: 15px; margin: 15px 0; }
+        .GALERIA .FOTO-PLACEHOLDER:nth-child(1),
+        .GALERIA .FOTO-PLACEHOLDER:nth-child(2),
+        .GALERIA .FOTO-PLACEHOLDER:nth-child(3) { grid-column: span 2; }
+        .GALERIA .FOTO-PLACEHOLDER:nth-child(4),
+        .GALERIA .FOTO-PLACEHOLDER:nth-child(5) { grid-column: span 3; }
+        .FOTO-PLACEHOLDER { background: #E8F5E9; border: 3px dashed #2E7D32; border-radius: 10px; padding: 20px; text-align: center; font-size: 0.9em; }
+        .PASO { background: white; border: 2px solid #2E7D32; border-radius: 10px; padding: 15px; margin: 10px 0; }
+        .PASO h4 { color: #2E7D32; margin-top: 0; }
+        .SITUACION { background: white; border: 2px solid #4CAF50; border-radius: 10px; padding: 15px; margin: 10px 0; }
+        .SITUACION h4 { color: #2E7D32; margin-top: 0; }
+        .BARRAS { margin: 15px 0; }
+        .BARRA-FILA { display: flex; align-items: center; gap: 10px; margin: 8px 0; flex-wrap: wrap; }
+        .BARRA-ETIQUETA { min-width: 160px; font-weight: bold; font-size: 0.85em; }
+        .BARRA-CONTENEDOR { flex: 1; min-width: 200px; height: 32px; background: #E8F5E9; border: 2px solid #2E7D32; border-radius: 6px; overflow: hidden; position: relative; }
+        .BARRA-LLENA { height: 100%; display: flex; align-items: center; justify-content: flex-end; color: white; font-weight: bold; font-size: 0.8em; padding-right: 6px; box-sizing: border-box; border-radius: 0 6px 6px 0; white-space: nowrap; }
+        .BARRA-VALOR { font-weight: bold; font-size: 0.85em; color: #E65100; }
+        .GRAFICO-CIRCULAR { display: flex; align-items: center; justify-content: center; gap: 25px; margin: 15px 0; flex-wrap: wrap; }
+        .DONA { width: 170px; height: 170px; border-radius: 50%; background: conic-gradient(#2E7D32 0 78%, #1976D2 78% 99%, #FF8F00 99% 99.04%, #BDBDBD 99.04% 100%); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+        .DONA-CENTRO { width: 95px; height: 95px; background: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; font-size: 0.85em; text-align: center; color: #333; }
+        .DONA-LEYENDA { display: flex; flex-direction: column; gap: 7px; }
+        .LEYENDA-ITEM { display: flex; align-items: center; gap: 8px; font-size: 0.85em; font-weight: bold; }
+        .LEYENDA-COLOR { width: 15px; height: 15px; border-radius: 3px; display: inline-block; flex-shrink: 0; }
+        .COMPARACION-SUELO { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; margin: 15px 0; }
+        .PERFIL { flex: 1 1 240px; max-width: 360px; text-align: center; }
+        .PERFIL-TITULO { font-size: 0.9em; font-weight: bold; margin-bottom: 8px; padding: 6px; border-radius: 6px; }
+        .PERFIL-NORMAL .PERFIL-TITULO { background: #C8E6C9; color: #1B5E20; }
+        .PERFIL-INUNDADO .PERFIL-TITULO { background: #BBDEFB; color: #0D47A1; }
+        .CAPA-SUELO { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; padding: 16px; background: #8D6E63; border: 3px solid #5D4037; border-radius: 10px; }
+        .PORO { width: 100%; aspect-ratio: 1 / 1; border-radius: 50%; display: flex; align-items: center; justify-content: center; text-align: center; font-size: 0.7em; font-weight: bold; padding: 4px; box-sizing: border-box; }
+        .PORO-AIRE { background-color: #FFF8E1; color: #1B5E20; border: 3px dashed #2E7D32; }
+        .PORO-AGUA { background-color: #1976D2; color: #FFFFFF; border: 3px solid #0D47A1; }
+        .PORO-MICRO { background-color: #F57C00; color: #FFFFFF; border: 3px solid #E65100; }
+        .PERFIL-NOTA { font-size: 0.85em; margin-top: 8px; }
+        .PORO-LEYENDA { font-size: 0.8em; margin-top: 8px; }
+    </style>
+</head>
+<body>
+
+<button class="BTN-DESCARGA" onclick="descargarPDF()">📥 DESCARGAR PDF</button>
+
+<div class="CONTENEDOR-TITULO">
+    <h1>EL AIRE: UN RECURSO INVISIBLE PARA LA PRODUCCIÓN DE ALIMENTOS</h1>
+    <h2>CLASE N°10 · TALLER DE EDUCACIÓN CIENTÍFICA Y TECNOLÓGICA</h2>
+</div>
+
+<!-- BIENVENIDA -->
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>¡BIENVENIDAS Y BIENVENIDOS!</h2>
+    <p>Durante el primer cuatrimestre aprendimos cómo está formada la materia, cómo ocurren las transformaciones químicas y por qué la energía es necesaria para muchos procesos que suceden en la naturaleza.</p>
+    <p>Durante este cuatrimestre investigaremos una pregunta muy importante:</p>
+    <div class="DESTACADO">
+        <h3>¿CÓMO PODEMOS PRODUCIR ALIMENTOS SUFICIENTES Y DE BUENA CALIDAD PARA TODAS LAS PERSONAS?</h3>
+    </div>
+    <p>Para responderla iremos estudiando distintos factores del ambiente que influyen en el crecimiento de las plantas.</p>
+    <p>En esta primera clase conoceremos uno de ellos: <strong>EL AIRE</strong>.</p>
+</div>
+
+<hr class="SECCION-DIVISOR">
+
+<!-- PREGUNTA INICIAL -->
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>🌱 ¿POR QUÉ ALGUNAS PLANTAS CRECEN EN UN LUGAR Y OTRAS NO?</h2>
+    <p>Observá las siguientes imágenes:</p>
+    <div class="GALERIA">
+        <div class="FOTO-PLACEHOLDER" style="border-style: solid; padding: 5px;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Huerta_escolar.JPG?width=500" alt="Una huerta" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px;">
+            <p style="margin: 8px 0;">🥬 UNA HUERTA</p>
+        </div>
+        <div class="FOTO-PLACEHOLDER" style="border-style: solid; padding: 5px;">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/1/18/Greenhouse_and_planters_Harmony_Gardens_Broadwater_Farm_Estate_Haringey_London_England_01.jpg?width=500" alt="Un invernadero" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px;">
+            <p style="margin: 8px 0;">🏡 UN INVERNADERO</p>
+        </div>
+        <div class="FOTO-PLACEHOLDER" style="border-style: solid; padding: 5px;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Tortuous_dirt_road_in_wet_paddy_fields_and_green_hills_in_Vang_Vieng,_Laos.jpg?width=500" alt="Un monte" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px;">
+            <p style="margin: 8px 0;">⛰️ UN MONTE</p>
+        </div>
+        <div class="FOTO-PLACEHOLDER" style="border-style: solid; padding: 5px;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/A_view_of_landscape_pre_with_harvest_wheat_crop_in_Punjab.jpg?width=500" alt="Un cultivo" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px;">
+            <p style="margin: 8px 0;">🌾 UN CULTIVO</p>
+        </div>
+        <div class="FOTO-PLACEHOLDER" style="border-style: solid; padding: 5px;">
+            <img src="https://commons.wikimedia.org/wiki/Special:FilePath/D%C3%BClmen,_Merfeld,_Feldweg_am_M%C3%BChlenbach_--_2021_--_4278-80.jpg?width=500" alt="Un paisaje de tu región" style="width: 100%; height: 160px; object-fit: cover; border-radius: 6px;">
+            <p style="margin: 8px 0;">🗺️ UN PAISAJE DE TU REGIÓN</p>
+        </div>
+    </div>
+    <h3>PENSÁ Y RESPONDÉ:</h3>
+    <ul>
+        <li>¿Qué diferencias observás?</li>
+        <li>¿Todas las plantas pueden crecer en cualquier lugar?</li>
+        <li>¿Qué necesita una planta para vivir?</li>
+    </ul>
+</div>
+
+<hr class="SECCION-DIVISOR">
+
+<!-- ACTIVIDAD 1 -->
+<div class="ACTIVIDAD ACTIVIDAD-1" id="actividad-1">
+    <h3>🧑‍🌾 ACTIVIDAD N°1: ¿QUÉ SE CULTIVA EN MI LOCALIDAD?</h3>
+    <button class="BTN-AUDIO BTN-AUDIO-ACTIVIDAD" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <p>💡 Cada lugar tiene un clima, un suelo y una disponibilidad de agua diferentes. Por eso no todos los cultivos pueden producirse en cualquier región.</p>
+    <div style="text-align: center; margin-top: 10px;">
+        <img src="https://i.imgur.com/PkQsmKf.png" alt="Persona cultivando" style="width: 100%; max-width: 420px; border: 2px solid #FFB74D; border-radius: 10px;">
+    </div>
+
+    <div class="TARJETA-NARANJA">
+        <h3>🎙️ ENVIÁ UN AUDIO CON TUS RESPUESTAS</h3>
+        <p>Grabá un audio respondiendo estas preguntas:</p>
+        <ol>
+            <li>¿En qué localidad o paraje vivís?</li>
+            <li>¿Qué cultivos se producen en tu zona?</li>
+            <li>¿Se producen al aire libre o en invernadero?</li>
+            <li>¿Existe algún cultivo que no se produzca? ¿Por qué?</li>
+            <li>¿Quién te brindó esa información?</li>
+        </ol>
+        <p style="font-style: italic;">Podés consultar con familiares, vecinos, productores o buscar información en internet.</p>
+    </div>
+
+
+</div>
+
+<hr class="SECCION-DIVISOR">
+
+<!-- EL AIRE -->
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>💨 EL AIRE</h2>
+    <p>Acabamos de registrar qué se cultiva en cada lugar. Ahora nos preguntamos: ¿por qué un cultivo crece en una región y no en otra?</p>
+    <p>Para empezar a responderla, estudiaremos un factor invisible pero presente en todos los ambientes: <strong>el aire</strong>.</p>
+    <p>Comprender el papel del aire nos acerca a la pregunta central del cuatrimestre: <strong>¿cómo producir alimentos suficientes y de buena calidad?</strong></p>
+
+    <div class="TARJETA-VERDE">
+        <h3 style="color: #1B5E20;">❓ ¿QUÉ ES EL AIRE?</h3>
+        <p>El aire es una <strong>mezcla homogénea de gases</strong>.</p>
+        <p>Eso significa que está formado por diferentes gases que se encuentran mezclados de manera uniforme.</p>
+        <p>Las personas, los animales y las plantas lo necesitan para vivir.</p>
+        <div style="text-align: center; margin-top: 10px;">
+            <img src="https://i.imgur.com/SofsJ9M.png" alt="El aire" style="width: 100%; max-width: 450px; border: 2px solid #A5D6A7; border-radius: 10px;">
+        </div>
+        <p>Los principales gases que lo componen son:</p>
+        <table>
+            <tr>
+                <th>Gas</th>
+                <th>Cantidad aproximada</th>
+                <th>¿Para qué sirve?</th>
+            </tr>
+            <tr>
+                <td>Nitrógeno</td>
+                <td>78 %</td>
+                <td>Forma parte del ciclo del nitrógeno.</td>
+            </tr>
+            <tr>
+                <td>Oxígeno</td>
+                <td>21 %</td>
+                <td>Permite la respiración.</td>
+            </tr>
+            <tr>
+                <td>Dióxido de carbono</td>
+                <td>0,04 %</td>
+                <td>Es utilizado en la fotosíntesis.</td>
+            </tr>
+        </table>
+
+        <p style="margin-top: 15px;"><strong>Observá la cantidad de cada gas en el gráfico circular:</strong></p>
+        <div class="GRAFICO-CIRCULAR">
+            <div class="DONA" role="img" aria-label="Gráfico circular: Nitrógeno 78 por ciento, Oxígeno 21 por ciento, Dióxido de carbono 0,04 por ciento, Otros gases 0,96 por ciento">
+                <span class="DONA-CENTRO">AIRE</span>
+            </div>
+            <div class="DONA-LEYENDA">
+                <div class="LEYENDA-ITEM"><span class="LEYENDA-COLOR" style="background:#2E7D32;"></span> NITRÓGENO — 78 %</div>
+                <div class="LEYENDA-ITEM"><span class="LEYENDA-COLOR" style="background:#1976D2;"></span> OXÍGENO — 21 %</div>
+                <div class="LEYENDA-ITEM"><span class="LEYENDA-COLOR" style="background:#FF8F00;"></span> DIÓXIDO DE CARBONO — 0,04 %</div>
+                <div class="LEYENDA-ITEM"><span class="LEYENDA-COLOR" style="background:#BDBDBD;"></span> OTROS GASES — 0,96 %</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<hr class="SECCION-DIVISOR">
+
+<!-- CÓMO SE COMPORTAN LOS GASES -->
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>🔬 ¿CÓMO SE COMPORTAN LOS GASES?</h2>
+    <p>Para entender cómo el aire participa en el crecimiento de los cultivos, primero necesitamos conocer dos propiedades de los gases.</p>
+
+    <div class="TARJETA-AZUL">
+        <h3 style="color: #1565C0;">📦 OCUPAN ESPACIO</h3>
+        <p>El aire llena todos los espacios disponibles, por pequeños que sean.</p>
+        <p>En el suelo también ocupa los pequeños espacios llamados <strong>poros</strong>.</p>
+    </div>
+
+    <div class="TARJETA-AMARILLA">
+        <h3 style="color: #E65100;">🌬️ SE DIFUNDEN</h3>
+        <p>Los gases están en movimiento constante.</p>
+        <p>Por eso se desplazan desde donde hay <strong>mayor cantidad</strong> hacia donde hay <strong>menor cantidad</strong>.</p>
+        <p>Ese movimiento se llama <strong>difusión</strong> y explica por qué:</p>
+        <ul>
+            <li>el dióxido de carbono llega hasta las hojas;</li>
+            <li>el oxígeno llega hasta las raíces.</li>
+        </ul>
+        <div style="text-align: center; margin-top: 10px;">
+            <img src="https://i.imgur.com/7x6DPGB.png" alt="Difusión" style="width: 100%; max-width: 450px; border: 2px solid #FFB74D; border-radius: 10px;">
+        </div>
+    </div>
+
+    <div class="TARJETA-VERDE">
+        <h3 style="color: #1B5E20;">🔗 ENTONCES…</h3>
+        <p>Si los gases se mueven por difusión, el aire puede viajar del ambiente hacia la planta y de la planta hacia el ambiente.</p>
+        <p>Ese intercambio de gases es la base de la fotosíntesis y de la respiración.</p>
+    </div>
+</div>
+
+<hr class="SECCION-DIVISOR">
+
+<!-- EL AIRE Y LAS PLANTAS -->
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>🌿 EL AIRE Y LAS PLANTAS</h2>
+    <p>Las plantas realizan dos procesos muy importantes.</p>
+
+    <div class="TARJETA-VERDE">
+        <h3 style="color: #1B5E20;">☀️ FOTOSÍNTESIS</h3>
+        <p>En la fotosíntesis, la <strong>energía de la luz</strong>, captada por la <strong>clorofila</strong>, permite transformar el <strong>agua</strong> y el <strong>dióxido de carbono</strong> en <strong>glucosa</strong> (el alimento de la planta) y en <strong>oxígeno</strong>.</p>
+        <p>El dióxido de carbono llega hasta las hojas por difusión.</p>
+        <div class="CONCEPTO" style="text-align: center;">
+            <h3 style="text-align: center;">Agua + dióxido de carbono + luz → glucosa + oxígeno</h3>
+        </div>
+        <div style="text-align: center; margin-top: 15px;">
+            <img src="https://i.imgur.com/E9z0v3K.png" alt="Fotosíntesis" style="width: 100%; max-width: 350px; border: 2px solid #A5D6A7; border-radius: 10px;">
+        </div>
+    </div>
+
+    <div class="TARJETA-AZUL">
+        <h3 style="color: #1565C0;">🫁 RESPIRACIÓN</h3>
+        <p><strong>Todas las células de la planta respiran.</strong></p>
+        <p>En la respiración celular utilizan el oxígeno para obtener, a partir de la glucosa, la energía que necesitan para crecer.</p>
+        <p>Las raíces también respiran y toman el oxígeno del aire que se encuentra dentro de los <strong>poros</strong> del suelo.</p>
+    </div>
+</div>
+
+<hr class="SECCION-DIVISOR">
+
+<!-- EL AIRE EN EL SUELO -->
+<div class="TARJETA" data-audio>
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h2>🌍 EL AIRE EN EL SUELO</h2>
+    <p>El intercambio de gases no ocurre solamente en la atmósfera.</p>
+    <p>El aire también se encuentra <strong>debajo de la tierra</strong>: ocupa los espacios entre las partículas del suelo.</p>
+
+    <div class="COMPARACION-SUELO">
+        <div class="PERFIL PERFIL-NORMAL">
+            <div class="PERFIL-TITULO">🌱 SUELO NORMAL</div>
+            <div class="CAPA-SUELO">
+                <div class="PORO PORO-AIRE">AIRE</div>
+                <div class="PORO PORO-AIRE">AIRE</div>
+                <div class="PORO PORO-AGUA">AGUA</div>
+                <div class="PORO PORO-AIRE">AIRE</div>
+                <div class="PORO PORO-MICRO" style="font-size:0.5em">MICROORGANISMOS</div>
+                <div class="PORO PORO-AIRE">AIRE</div>
+            </div>
+            <p class="PERFIL-NOTA">Los poros tienen <strong>aire y agua</strong>. Las raíces respiran.</p>
+        </div>
+        <div class="PERFIL PERFIL-INUNDADO">
+            <div class="PERFIL-TITULO">💧 SUELO INUNDADO</div>
+            <div class="CAPA-SUELO">
+                <div class="PORO PORO-AGUA">AGUA</div>
+                <div class="PORO PORO-AGUA">AGUA</div>
+                <div class="PORO PORO-AGUA">AGUA</div>
+                <div class="PORO PORO-AGUA">AGUA</div>
+                <div class="PORO PORO-AGUA">AGUA</div>
+                <div class="PORO PORO-AGUA">AGUA</div>
+            </div>
+            <p class="PERFIL-NOTA">Los poros se llenan de <strong>agua</strong>. Las raíces reciben menos oxígeno.</p>
+        </div>
+    </div>
+
+    <p>Las raíces respiran gracias a ese aire subterráneo.</p>
+
+    <div class="TARJETA-NARANJA">
+        <h3 style="color: #E65100;">⚠️ ¿QUÉ OCURRE CUANDO FALTA AIRE?</h3>
+        <p>Cuando el suelo permanece <strong>inundado</strong> o <strong>muy compactado</strong>:</p>
+        <ul>
+            <li>disminuye el aire;</li>
+            <li>las raíces reciben menos oxígeno;</li>
+            <li>la planta absorbe menos agua;</li>
+            <li>el crecimiento disminuye;</li>
+            <li>aumentan las enfermedades.</li>
+        </ul>
+    </div>
+</div>
+
+<hr class="SECCION-DIVISOR">
+
+<!-- ACTIVIDAD 2 -->
+<div class="ACTIVIDAD ACTIVIDAD-2" id="actividad-2">
+    <h3>🧐 ACTIVIDAD N°2: ANALIZAMOS SITUACIONES REALES</h3>
+    <button class="BTN-AUDIO BTN-AUDIO-ACTIVIDAD" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+
+    <div class="TARJETA-AZUL">
+        <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+        <h3 style="padding-right: 50px;">🌧️ SITUACIÓN 1: Después de varios días de lluvia intensa, el suelo quedó completamente inundado.</h3>
+        <div style="text-align: center; margin-bottom: 10px;">
+            <img src="https://i.imgur.com/aXIjoLx.png" alt="Poros del suelo, aire y agua" style="width: 100%; max-width: 380px; border: 2px solid #90CAF9; border-radius: 10px;">
+        </div>
+        <div class="COMPLETAR-ITEM">
+            <strong>1. ¿Qué le ocurrió al aire del suelo y por qué?</strong>
+            <div class="OPCION-GRUPO" role="radiogroup" aria-label="Aire del suelo">
+                <label class="OPCION"><input type="radio" name="s1-1" value="disminuyo"><span>Disminuyó porque el agua ocupó los poros.</span></label>
+                <label class="OPCION"><input type="radio" name="s1-1" value="aumento"><span>Aumentó porque el agua trajo más aire.</span></label>
+            </div>
+        </div>
+        <div class="COMPLETAR-ITEM">
+            <strong>2. ¿Qué consecuencias tendrá esto para las raíces?</strong>
+            <div class="OPCION-GRUPO" role="radiogroup" aria-label="Consecuencias en raíces">
+                <label class="OPCION"><input type="radio" name="s1-2" value="raices"><span>Respiran menos porque reciben menos oxígeno.</span></label>
+                <label class="OPCION"><input type="radio" name="s1-2" value="hojas"><span>No tiene efecto: las raíces no necesitan aire.</span></label>
+            </div>
+        </div>
+        <div class="COMPLETAR-ITEM">
+            <strong>3. ¿Qué decisión tomarías como productor?</strong>
+            <div class="OPCION-GRUPO" role="radiogroup" aria-label="Decisión del productor">
+                <label class="OPCION"><input type="radio" name="s1-3" value="drenaje"><span>Mejorar el drenaje para que el agua no se acumule.</span></label>
+                <label class="OPCION"><input type="radio" name="s1-3" value="regar"><span>Regar aún más para aprovechar la lluvia.</span></label>
+            </div>
+        </div>
+    </div>
+
+    <div class="TARJETA-VERDE">
+        <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+        <h3 style="padding-right: 50px;">🚜 SITUACIÓN 2: Un tractor pasó muchas veces sobre un terreno húmedo. El suelo quedó muy duro y compacto.</h3>
+        <div style="text-align: center; margin-bottom: 10px;">
+            <img src="https://i.imgur.com/qCVrFjb.png" alt="Tractor sobre el suelo" style="width: 100%; max-width: 380px; border: 2px solid #A5D6A7; border-radius: 10px;">
+        </div>
+        <div class="COMPLETAR-ITEM">
+            <strong>1. ¿Qué le ocurrió a los poros del suelo y qué consecuencias tiene?</strong>
+            <div class="OPCION-GRUPO" role="radiogroup" aria-label="Poros del suelo">
+                <label class="OPCION"><input type="radio" name="s2-1" value="cerraron"><span>Se cerraron, el aire circuló menos y las raíces respiraron peor.</span></label>
+                <label class="OPCION"><input type="radio" name="s2-1" value="agrandaron"><span>Se agrandaron, el aire circuló más y las raíces respiraron mejor.</span></label>
+            </div>
+        </div>
+        <div class="COMPLETAR-ITEM">
+            <strong>2. ¿Cómo explicás la relación entre suelo compacto y crecimiento?</strong>
+            <div class="OPCION-GRUPO" role="radiogroup" aria-label="Relación con el cultivo">
+                <label class="OPCION"><input type="radio" name="s2-2" value="crece"><span>Con menos aire las raíces se desarrollan mal y el cultivo crece menos.</span></label>
+                <label class="OPCION"><input type="radio" name="s2-2" value="mejora"><span>El suelo duro es mejor y el cultivo crece más.</span></label>
+            </div>
+        </div>
+        <div class="COMPLETAR-ITEM">
+            <strong>3. ¿Qué decisión tomarías como productor?</strong>
+            <div class="OPCION-GRUPO" role="radiogroup" aria-label="Decisión del productor">
+                <label class="OPCION"><input type="radio" name="s2-3" value="labrar"><span>Evitar pasar el tractor con el suelo húmedo y airear la tierra.</span></label>
+                <label class="OPCION"><input type="radio" name="s2-3" value="pisar"><span>Pasar el tractor más veces para apisonar mejor.</span></label>
+            </div>
+        </div>
+    </div>
+
+    <div class="TARJETA-AMARILLA">
+        <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+        <h3 style="padding-right: 50px;">🌡️ SITUACIÓN 3: Un productor cerró completamente un invernadero durante varios días.</h3>
+        <div style="text-align: center; margin-bottom: 10px;">
+            <img src="https://i.imgur.com/iIPetcb.png" alt="Invernadero" style="width: 100%; max-width: 280px; border: 2px solid #FFB74D; border-radius: 10px;">
+        </div>
+        <div class="COMPLETAR-ITEM">
+            <strong>1. ¿Qué gas necesitan las plantas y qué le faltará al invernadero?</strong>
+            <div class="OPCION-GRUPO" role="radiogroup" aria-label="Gas para la fotosíntesis">
+                <label class="OPCION"><input type="radio" name="s3-1" value="co2"><span>Dióxido de carbono: se agotará porque no se renueva el aire.</span></label>
+                <label class="OPCION"><input type="radio" name="s3-1" value="n2"><span>Nitrógeno: se agotará porque no se renueva el aire.</span></label>
+            </div>
+        </div>
+        <div class="COMPLETAR-ITEM">
+            <strong>2. ¿Qué relación hay entre ventilación y producción de alimentos?</strong>
+            <div class="OPCION-GRUPO" role="radiogroup" aria-label="Ventilación y producción">
+                <label class="OPCION"><input type="radio" name="s3-2" value="renovar"><span>Ventilar repone los gases que las plantas necesitan para producir su alimento.</span></label>
+                <label class="OPCION"><input type="radio" name="s3-2" value="innecesario"><span>Ventilar no es necesario, las plantas no usan gases.</span></label>
+            </div>
+        </div>
+        <div class="COMPLETAR-ITEM">
+            <strong>3. ¿Qué decisión tomarías como productor?</strong>
+            <div class="OPCION-GRUPO" role="radiogroup" aria-label="Decisión del productor">
+                <label class="OPCION"><input type="radio" name="s3-3" value="ventilar"><span>Ventilar el invernadero de manera regular.</span></label>
+                <label class="OPCION"><input type="radio" name="s3-3" value="cerrar"><span>Mantenerlo siempre cerrado para que no entre frío.</span></label>
+            </div>
+        </div>
+    </div>
+
+    <button class="BOTON VERDE" onclick="verificarAct2()">✅ VERIFICAR</button>
+    <div class="RESULTADO" id="resultado2"></div>
+</div>
+
+<hr class="SECCION-DIVISOR">
+
+<!-- LO MÁS IMPORTANTE -->
+<div class="IDEACLAVE">
+    <button class="BTN-AUDIO" onclick="leerTexto(this)" title="Escuchar">🔊</button>
+    <h3 style="padding-right: 50px;">⭐ CIERRE: ¿QUÉ APRENDIMOS HOY?</h3>
+    <p style="font-weight: bold; margin-bottom: 5px;">Hoy aprendimos que:</p>
+    <ul style="font-size: 0.95em;">
+        <li>El aire es una mezcla de gases indispensables para los seres vivos.</li>
+        <li>La fotosíntesis convierte agua, dióxido de carbono y luz en alimento y oxígeno.</li>
+        <li>Todas las células de la planta respiran y necesitan oxígeno.</li>
+        <li>Las raíces respiran gracias al aire que se encuentra en los poros del suelo.</li>
+        <li>El aire es uno de los factores que condicionan la producción de alimentos.</li>
+    </ul>
+    <p style="margin-top: 15px;"><strong>🤔 ¿Qué otros factores del ambiente creés que influyen en la producción de alimentos?</strong></p>
+    <p style="font-style: italic; margin-top: 10px; font-size: 0.9em;">En las próximas clases estudiaremos el agua, el suelo, la luz y la temperatura para seguir respondiendo la pregunta central del cuatrimestre.</p>
+</div>
+
+<script>
+    let vozActual = null;
+
+    function obtenerVozEspanol() {
+        const voces = speechSynthesis.getVoices();
+        let vozEspanol = voces.find(v => v.lang.includes('es'));
+        if (!vozEspanol) vozEspanol = voces.find(v => v.lang.includes('ES'));
+        return vozEspanol || voces[0];
+    }
+
+    function cargarVoces() {
+        if (speechSynthesis.getVoices().length === 0) {
+            speechSynthesis.addEventListener('voiceschanged', obtenerVozEspanol);
+        }
+    }
+
+    function leerTexto(boton) {
+        let elemento = boton.closest('.TARJETA, .ACTIVIDAD, .IDEACLAVE, .TARJETA-VERDE, .TARJETA-AZUL, .TARJETA-AMARILLA, .TARJETA-NARANJA');
+        let texto = elemento.innerText;
+        elemento.querySelectorAll('.BTN-AUDIO').forEach(btn => texto = texto.replace(btn.innerText, ''));
+        texto = texto.replace(/[\u{1F300}-\u{1F9FF}]/gu, '').replace(/\n/g, ' ').replace(/\s+/g, ' ').trim();
+
+        if (vozActual && speechSynthesis.speaking) {
+            speechSynthesis.cancel();
+            boton.classList.remove('ACTIVE');
+            boton.innerHTML = '🔊';
+            return;
+        }
+
+        const utterance = new SpeechSynthesisUtterance(texto);
+        utterance.lang = 'es-ES';
+        utterance.rate = 0.9;
+        let voz = obtenerVozEspanol();
+        if (voz) utterance.voice = voz;
+
+        utterance.onstart = () => { boton.classList.add('ACTIVE'); boton.innerHTML = '⏹'; };
+        utterance.onend = () => { boton.classList.remove('ACTIVE'); boton.innerHTML = '🔊'; };
+        utterance.onerror = () => { boton.classList.remove('ACTIVE'); boton.innerHTML = '🔊'; };
+
+        speechSynthesis.speak(utterance);
+        vozActual = utterance;
+    }
+
+    // ACTIVIDAD 2
+    const respuestasS = {
+        's1-1': 'disminuyo', 's1-2': 'raices', 's1-3': 'drenaje',
+        's2-1': 'cerraron', 's2-2': 'crece', 's2-3': 'labrar',
+        's3-1': 'co2', 's3-2': 'renovar', 's3-3': 'ventilar'
+    };
+    function verificarAct2() {
+        let ok = 0;
+        for (const id in respuestasS) {
+            const marcada = document.querySelector('input[name="' + id + '"]:checked');
+            if (marcada && marcada.value === respuestasS[id]) ok++;
+        }
+        const r = document.getElementById('resultado2');
+        if (ok === 9) {
+            r.innerHTML = '✅ ¡EXCELENTE! TODAS LAS RESPUESTAS SON CORRECTAS. 🌟';
+            r.className = 'RESULTADO OK ANIMATE-CELEBRATE';
+        } else if (ok >= 5) {
+            r.innerHTML = '🌱 ¡MUY BIEN! LLEVÁS ' + ok + ' DE 9. REVISÁ LAS QUE FALTAN.';
+            r.className = 'RESULTADO OK';
+        } else {
+            r.innerHTML = '❌ NO ES CORRECTO. VOLVÉ A LEER LAS TARJETAS Y VOLVÉ A INTENTARLO.';
+            r.className = 'RESULTADO MAL ANIMATE-SHAKE';
+        }
+    }
+
+    // RESALTAR OPCIÓN SELECCIONADA
+    document.querySelectorAll('.OPCION input[type="radio"]').forEach(radio => {
+        radio.addEventListener('change', () => {
+            const grupo = document.querySelectorAll('input[name="' + radio.name + '"]');
+            grupo.forEach(r => r.closest('.OPCION').classList.remove('SELECCIONADA'));
+            if (radio.checked) radio.closest('.OPCION').classList.add('SELECCIONADA');
+        });
+    });
+
+    // DESCARGAR PDF
+    function descargarPDF() {
+        const btn = document.querySelector('.BTN-DESCARGA');
+        const btnsAudio = document.querySelectorAll('.BTN-AUDIO');
+        btn.style.display = 'none';
+        btnsAudio.forEach(b => b.style.display = 'none');
+        const style = document.createElement('style');
+        style.innerHTML = `@media print { body { -webkit-print-color-adjust: exact; print-color-adjust: exact; } .TARJETA, .ACTIVIDAD { break-inside: avoid; } .CONTENEDOR-TITULO { background: #C8E6C9 !important; } }`;
+        document.head.appendChild(style);
+        window.print();
+        setTimeout(() => { btn.style.display = 'block'; btnsAudio.forEach(b => b.style.display = 'flex'); style.remove(); }, 100);
+    }
+
+    cargarVoces();
+</script>
+
+</body>
+</html>
